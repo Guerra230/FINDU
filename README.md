@@ -36,13 +36,24 @@ flutter run --dart-define-from-file=env.json
 
 Antes hay que crear el proyecto de Supabase y llenar `env.json` con la URL y la anon key. Los pasos están en [docs/supabase.md](docs/supabase.md).
 
-## Generar el APK
+## Generar el AAB firmado
 
+1. Crear la llave una sola vez (guárdala, sin ella no se pueden publicar actualizaciones):
 ```bash
-flutter build apk --release --dart-define-from-file=env.json
+keytool -genkey -v -keystore C:/Users/<usuario>/upload-keystore.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload
 ```
-
-El archivo queda en `build/app/outputs/flutter-apk/app-release.apk`.
+2. Llenar `android/key.properties` (no se sube a GitHub):
+```
+storePassword=<contraseña>
+keyPassword=<contraseña>
+keyAlias=upload
+storeFile=C:/Users/<usuario>/upload-keystore.jks
+```
+3. Generar el bundle:
+```bash
+flutter build appbundle --release --dart-define-from-file=env.json
+```
+Queda en `build/app/outputs/bundle/release/app-release.aab`.
 
 ## Estructura
 
